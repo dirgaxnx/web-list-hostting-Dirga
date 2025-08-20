@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DIRGAXXN</title>
+
+<style>
+  /* Root colors for theming */
+  :root {
+    --primary: #00f7ff;
+    --secondary: #ff00f7;
+    --dark: #0a0a20;
+    --darker: #050510;
+    --light: #e0e0ff;
+  }
+
+  /* Reset & base font */
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Orbitron', 'Courier New', monospace;
+  }
+
+  body {
+    background-color: var(--darker);
+    color: var(--light);
+    overflow-x: hidden;
+    background-image: 
+      radial-gradient(circle at 20% 30%, rgba(0, 247, 255, 0.1) 0%, transparent 20%),
+      radial-gradient(circle at 80% 70%, rgba(255, 0, 247, 0.1) 0%, transparent 20%);
+  }
+
+  /* Cyberpunk Glow Effects */
+  .glow {
+    text-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary);
+  }
+  .glow-secondary {
+    text-shadow: 0 0 10px var(--secondary), 0 0 20px var(--secondary);
+  }
+
+  /* Galaxy Background Elements */
+  .stars {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    background: transparent;
+  }
+
+  /* Cyber Grid */
+  .cyber-grid {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: 
+      linear-gradient(rgba(0, 247, 255, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 247, 255, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: -1;
+    opacity: 0.3;
+  }
+
+  /* Welcome Animation */
+  .welcome-screen {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: var(--darker);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeOut 1s ease-in-out 3s forwards;
+  }
+  
+  @keyframes fadeOut {
+    to { opacity: 0; visibility: hidden; }
+  }
+
+  .welcome-text {
+    font-size: 4rem;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  .loading-bar {
+    width: 200px;
+    height: 5px;
+    background: rgba(255,255,255,0.2);
+    margin-top: 2rem;
+    overflow: hidden;
+    border-radius: 3px;
+  }
+  .loading-bar > div {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    animation: load 3s ease-in-out forwards;
+  }
+  @keyframes load {
+    to { width: 100%; }
+  }
+
+  /* Header and Navigation */
+  header {
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0, 247, 255, 0.3);
+    background-color: rgba(10, 10, 32, 0.8);
+    position: relative;
+    z-index: 10;
+  }
+
+  /* Logo with photo */
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .logo img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 2px var(--primary));
+  }
+  .logo-text {
+    font-size: 2rem;
+    font-weight: bold;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+  }
+
+  nav a {
+    color: var(--light);
+    text-decoration: none;
+    font-weight: bold;
+    position: relative;
+    padding: 0.5rem 0;
+  }
+
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    transition: width 0.3s ease;
+  }
+
+  nav a:hover::after {
+    width: 100%;
+  }
+
+  /* Hero Section */
+  .hero {
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero h1 {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: slideIn 1s ease-out forwards;
+  }
+
+  .hero p {
+    font-size: 1.5rem;
+    max-width: 800px;
+    margin-bottom: 2rem;
+    animation: slideIn 1s ease-out 0.3s forwards;
+    opacity: 0;
+  }
+
+  @keyframes slideIn {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  /* Animated Button */
+  .cta-button {
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    color: var(--dark);
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    animation: slideIn 1s ease-out 0.6s forwards;
+    opacity: 0;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .cta-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 247, 255, 0.3), 0 10px 20px rgba(255, 0, 247, 0.3);
+  }
+
+  .cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: 0.5s;
+    z-index: -1;
+  }
+
+  .cta-button:hover::before {
+    left: 100%;
+  }
+
+  /* Floating Elements */
+  .floating {
+    position: absolute;
+    animation: float 6s ease-in-out infinite;
+    opacity: 0.7;
+    z-index: -1;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+
+  .floating:nth-child(1) {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+  }
+
+  .floating:nth-child(2) {
+    top: 60%;
+    left: 80%;
+    animation-delay: 1s;
+  }
+
+  .floating:nth-child(3) {
+    top: 30%;
+    left: 70%;
+    animation-delay: 2s;
+  }
+
+  .floating:nth-child(4) {
+    top: 70%;
+    left: 20%;
+    animation-delay: 3s;
+  }
+
+  /* Products Section */
+  .products {
+    padding: 4rem 2rem;
+    background-color: rgba(10, 10, 32, 0.5);
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    position: relative;
+    color: var(--primary);
+  }
+
+  .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .product-card {
+    background-color: rgba(20, 20, 40, 0.7);
+    border-radius: 10px;
+    padding: 2rem;
+    border: 1px solid rgba(0, 247, 255, 0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+    color: var(--light);
+  }
+
+  .product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0, 247, 255, 0.2);
+    border-color: var(--primary);
+  }
+
+  .product-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 5px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+  }
+
+  .product-name {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--primary);
+  }
+
+  .product-price {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: var(--secondary);
+  }
+
+  .product-price span {
+    font-size: 1rem;
+    color: var(--light);
+  }
+
+  .product-features {
+    list-style: none;
+    margin-bottom: 2rem;
+  }
+
+  .product-features li {
+    margin-bottom: 0.5rem;
+    position: relative;
+    padding-left: 1.5rem;
+  }
+
+  .product-features li::before {
+    content: '▹';
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+  }
+
+  /* Scrolling Announcement */
+  .scrolling-text {
+    white-space: nowrap;
+    overflow: hidden;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    padding: 1rem 0;
+    margin: 2rem 0;
+  }
+
+  .scrolling-text-content {
+    display: inline-block;
+    padding-left: 100%;
+    animation: scroll 20s linear infinite;
+    color: var(--dark);
+    font-weight: bold;
+    font-size: 1.1rem;
+  }
+
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    nav ul {
+      gap: 1rem;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+    }
+    .hero p {
+      font-size: 1.2rem;
+    }
+    .section-title {
+      font-size: 2rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    header {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    nav ul {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .hero h1 {
+      font-size: 2rem;
+    }
+  }
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&display=swap" rel="stylesheet" />
+
+</head>
+<body>
+
+
+<div class="welcome-screen" aria-label="Loading welcome screen">
+  <div class="welcome-text">selamat datang kembali ke website Dirga hehe 🖐️</div>
+  <div class="loading-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div></div>
+  </div>
+</div>
+
+
+<div class="stars" aria-hidden="true"></div>
+<div class="cyber-grid" aria-hidden="true"></div>
+
+
+<div class="floating" aria-hidden="true" style="top:20%; left:10%;">
+  <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" aria-hidden="true">
+    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path>
+  </svg>
+</div>
+<div class="floating" aria-hidden="true" style="top:60%; left:80%;">
+  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"></circle>
+  </svg>
+</div>
+<div class="floating" aria-hidden="true" style="top:30%; left:70%;">
+  <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" aria-hidden="true">
+    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+  </svg>
+</div>
+<div class="floating" aria-hidden="true" style="top:70%; left:20%;">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2" aria-hidden="true">
+    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path>
+  </svg>
+</div>
+
+
+<header>
+  <div class="logo" role="img" aria-label="Logo Dirga Here">
+    <img src="https://files.catbox.moe/4vydy4.jpg" alt="Dirga here 👀 Logo" />
+    <div class="logo-text">DIRGA HERE</div>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="#home" tabindex="0">Home</a></li>
+      <li><a href="#products" tabindex="0">Products</a></li>
+      <li><a href="#services" tabindex="0">Services</a></li>
+      <li><a href="#gallery" tabindex="0">Gallery</a></li>
+      <li><a href="#payment" tabindex="0">Payment</a></li>
+      <li><a href="#contact" tabindex="0">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="home" role="main" aria-label="Hero section">
+  <h1 class="glow">YOU IS NEW</h1>
+  <p>ウェブサイトコンテンツホスティングプロジェクトが登場 .</p>
+  <button class="cta-button" aria-label="ヨーイもいるよ ">ヨーイもいるよ </button>
+</section>
+
+<section class="products" id="products" aria-label="Hosting plans">
+  <h2 class="section-title">OPEN PANTER DIRGA HERE👋</h2>
+  <div class="product-grid">
+    <article class="product-card" tabindex="0" aria-label="ウェブサイトホスティング  hosting plan">
+      <h3 class="product-name">KEBUTUHAN HOSTTING</h3>
+      <div class="product-price">$#<span>/mo</span></div>
+      <ul class="product-features">
+        <li>SCRIPT BUG VIA WA/TELE READY</li>
+        <li>PARTNER PRIBADI 20.000</li>
+        <li>JASA BUAT WEB PAYMENT 10.000</li>
+        <li>ADMIN CH</li>
+        <li>MURID UNBANND</li>
+      </ul>
+      <button class="cta-button" aria-label="Order https://t.me/dirgaXxn">電話を確認する</button>
+    </article>
+
+    <article class="product-card" tabindex="0" aria-label="Professional Package hosting plan">
+      <h3 class="product-name">BENEFIT PARTNER</h3>
+      <div class="product-price">$#<span>/mo</span></div>
+      <ul class="product-features">
+        <li>こんにちは</li>
+        <li>GET FUNCT NEW</li>
+        <li>GET NO ENC EXCATION</li>
+        <li>ADMIN PULIBC</li>
+        <li>MURBAN TELE</li>
+        <li>GET HTML BUG</li>
+        <li>GET MURBAND WA</li>
+        <li>GET ADD FUNCTION</li>
+        <li>GET MURID UNBAND TELE</li>
+        <li>GET ADMIN CHANNEL GW</li>
+        <li>GET BASE WA</li>
+        <li>GET BASE TELE</li>
+        <li>DI AJARIN BIKIN SC</li>
+        <li>GET RESELLER MIKASA</li>
+        
+        <li>BALMOD KALO NIAT USAHA</li>
+      </ul>
+      <button class="cta-button" aria-label="Order Professional Package">電話を確認する</button>
+    </article>
+  </div>
+</section>
+
+<!-- Scrolling Announcement Section -->
+<section aria-label="Scrolling announcement">
+  <div class="scrolling-text" role="region" aria-live="polite" aria-atomic="true">
+    <div class="scrolling-text-content" tabindex="0">
+      デジタルホスティングのシンプルなメニュー表示へようこそ
+    </div>
+  </div>
+</section>
+
+<
+<audio id="background-audio" autoplay loop preload="auto" aria-hidden="true">
+  <source src="https://files.catbox.moe/2qcx42.mp3" type="audio/mpeg" />
+</audio>
+
+</body>
+</html>
+
+
+
